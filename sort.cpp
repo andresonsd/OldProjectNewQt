@@ -1,8 +1,14 @@
 #include "sort.h"
-#include <cstdlib>
-#include <ctime>
 #include <algorithm> // Para std::swap
+#include <random>
 #include <vector>
+
+namespace {
+std::mt19937& geradorAleatorio() {
+    static std::mt19937 rng(std::random_device{}());
+    return rng;
+}
+}
 
 SORT::SORT() {
     n = 0;
@@ -19,27 +25,31 @@ void SORT::inicio() {
 
 void SORT::posicoes(int n_val) {
     this->n = n_val;
-    srand(time(NULL));
+    std::uniform_int_distribution<int> dist(0, 999);
+    auto& rng = geradorAleatorio();
     for(int i = 0; i < n_val && i < 10000; i++)
-        vetPontos[i] = rand() % 1000;
+        vetPontos[i] = dist(rng);
 }
 
 void SORT::posicoes20() {
     n = 20;
-    srand(time(NULL));
-    for(int i = 0; i < 20; i++) vet20[i] = rand() % 50;
+    std::uniform_int_distribution<int> dist(0, 49);
+    auto& rng = geradorAleatorio();
+    for(int i = 0; i < 20; i++) vet20[i] = dist(rng);
 }
 
 void SORT::posicoes50() {
     n = 50;
-    srand(time(NULL));
-    for(int i = 0; i < 50; i++) vet50[i] = rand() % 150;
+    std::uniform_int_distribution<int> dist(0, 149);
+    auto& rng = geradorAleatorio();
+    for(int i = 0; i < 50; i++) vet50[i] = dist(rng);
 }
 
 void SORT::posicoes100() {
     n = 100;
-    srand(time(NULL));
-    for(int i = 0; i < 100; i++) vet100[i] = rand() % 300;
+    std::uniform_int_distribution<int> dist(0, 299);
+    auto& rng = geradorAleatorio();
+    for(int i = 0; i < 100; i++) vet100[i] = dist(rng);
 }
 
 // --- ALGORITMOS ---

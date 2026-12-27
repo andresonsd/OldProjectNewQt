@@ -10,7 +10,7 @@ Documento de acompanhamento para a renovação do projeto `OldProjectNewQt`.
   - `comparaQuick++` está fora dos loops `while (vet[i] < pivo)` e `while (vet[j] > pivo)`, incrementando apenas 1 vez por chamada recursiva.
   - Mover a contagem para dentro dos loops de comparação para refletir o esforço real do algoritmo nos gráficos e na tabela.
 
-- [ ] **Semente aleatória `srand(time(NULL))` chamada repetidamente** (`sort.cpp`)
+- [x] **Semente aleatória `srand(time(NULL))` chamada repetidamente** (`sort.cpp`)
   - `time(NULL)` tem resolução de 1 segundo; nos loops de 100 iterações dos gráficos, todos os vetores acabam recebendo praticamente a mesma sequência.
   - Substituir por inicialização única ou usar `<random>` (`std::mt19937`).
 

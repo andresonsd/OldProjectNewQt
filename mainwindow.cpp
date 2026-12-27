@@ -207,9 +207,9 @@ void MainWindow::on_pushButton_clicked() {
     };
     for (auto& [name, elements] : uiElements) {
         auto [compLabel, trocaLabel, timeLabel, comp, troca, tempo] = elements;
-        compLabel->setNum(static_cast<int>(comp));
-        trocaLabel->setNum(static_cast<int>(troca));
-        timeLabel->setNum(static_cast<int>(tempo / 100));  // Use 100 diretamente, já que TEMPO_DIVISOR foi removido
+        compLabel->setText(QString::number(comp));
+        trocaLabel->setText(QString::number(troca));
+        timeLabel->setText(QString::number(tempo / 1000));
     }
 }
 

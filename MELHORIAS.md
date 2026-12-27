@@ -14,7 +14,7 @@ Documento de acompanhamento para a renovação do projeto `OldProjectNewQt`.
   - `time(NULL)` tem resolução de 1 segundo; nos loops de 100 iterações dos gráficos, todos os vetores acabam recebendo praticamente a mesma sequência.
   - Substituir por inicialização única ou usar `<random>` (`std::mt19937`).
 
-- [ ] **Unidade de tempo incorreta (`Tempo(us)` vs `/ 100`)** (`mainwindow.cpp`, `mainwindow.ui`)
+- [x] **Unidade de tempo incorreta (`Tempo(us)` vs `/ 100`)** (`mainwindow.cpp`, `mainwindow.ui`)
   - `QElapsedTimer::nsecsElapsed()` retorna **nanossegundos**. Dividir por `1000` (não `100`) para exibir em microssegundos (`us`).
   - Evitar truncamento com `static_cast<int>` em valores grandes (usar `qint64`/`long long` ou `QString::number`).
 

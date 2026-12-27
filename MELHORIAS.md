@@ -6,7 +6,7 @@ Documento de acompanhamento para a renovação do projeto `OldProjectNewQt`.
 
 ## 1. Bugs e Problemas de Corretude
 
-- [ ] **QuickSort conta comparações errado** (`sort.cpp`)
+- [x] **QuickSort conta comparações errado** (`sort.cpp`)
   - `comparaQuick++` está fora dos loops `while (vet[i] < pivo)` e `while (vet[j] > pivo)`, incrementando apenas 1 vez por chamada recursiva.
   - Mover a contagem para dentro dos loops de comparação para refletir o esforço real do algoritmo nos gráficos e na tabela.
 

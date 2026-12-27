@@ -155,15 +155,22 @@ void SORT::quick(int vet[], int ini, int fim) {
     int i = ini, j = fim;
     int pivo = vet[(ini + fim) / 2];
     while (i <= j) {
-        while (vet[i] < pivo) i++;
-        while (vet[j] > pivo) j--;
+        while (vet[i] < pivo) {
+            comparaQuick++;
+            i++;
+        }
+        comparaQuick++;
+        while (vet[j] > pivo) {
+            comparaQuick++;
+            j--;
+        }
+        comparaQuick++;
         if (i <= j) {
             std::swap(vet[i], vet[j]);
             trocaQuick++;
             i++; j--;
         }
     }
-    comparaQuick++;
     if (ini < j) quick(vet, ini, j);
     if (i < fim) quick(vet, i, fim);
 }
